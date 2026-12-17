@@ -692,7 +692,9 @@ $("f-prenom2").addEventListener("input",function(){if(VUE)return;D.prenom=this.v
 $("b-bienvenue").onclick=()=>{D.prenom=$("f-prenom").value.trim();D.bienvenue=1;sauver();$("f-prenom2").value=D.prenom;$("bienvenue").hidden=true;toast("Bienvenue "+(D.prenom||"")+" 🌿")};
 const h=location.hash.match(/^#suivi=(.+)$/);if(h)importer(h[1]);
 addEventListener("hashchange",()=>{const m=location.hash.match(/^#suivi=(.+)$/);if(m)importer(m[1])});
-if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator&&location.protocol==="https:"){
+ navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update()})}).catch(()=>{});
+ let recharge=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(recharge)return;recharge=true;location.reload()})}
 }
 </script>
 </body>
