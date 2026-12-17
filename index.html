@@ -13,7 +13,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f7f3ea,#151711);--carte:light-dark(#fffdf8,#1f221a);--ink:light-dark(#2e3324,#ecebe2);--doux:light-dark(#6f7462,#a9ad9a);--mer:light-dark(#5f6f48,#aebd8f);--mer-clair:light-dark(#e8ecdd,#2b3222);--corail:light-dark(#b06a48,#e3a07e);--corail-clair:light-dark(#f6e6dc,#3b2a20);--ligne:light-dark(#e6dfd1,#33372b);--alerte:light-dark(#9e3b22,#f2a088)}
+:root{color-scheme:light dark;--bg:#f7f3ea;--carte:#fffdf8;--ink:#2e3324;--doux:#6f7462;--mer:#5f6f48;--mer-clair:#e8ecdd;--corail:#b06a48;--corail-clair:#f6e6dc;--ligne:#e6dfd1;--alerte:#9e3b22}
+@media (prefers-color-scheme:dark){:root{--bg:#151711;--carte:#1f221a;--ink:#ecebe2;--doux:#a9ad9a;--mer:#aebd8f;--mer-clair:#2b3222;--corail:#e3a07e;--corail-clair:#3b2a20;--ligne:#33372b;--alerte:#f2a088}}
+:root[data-theme=light]{--bg:#f7f3ea;--carte:#fffdf8;--ink:#2e3324;--doux:#6f7462;--mer:#5f6f48;--mer-clair:#e8ecdd;--corail:#b06a48;--corail-clair:#f6e6dc;--ligne:#e6dfd1;--alerte:#9e3b22}
+:root[data-theme=dark]{--bg:#151711;--carte:#1f221a;--ink:#ecebe2;--doux:#a9ad9a;--mer:#aebd8f;--mer-clair:#2b3222;--corail:#e3a07e;--corail-clair:#3b2a20;--ligne:#33372b;--alerte:#f2a088}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,-apple-system,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
@@ -349,6 +352,7 @@ pre#bilan{white-space:pre-wrap;font:14px/1.5 Nunito,system-ui,sans-serif;backgro
 </style>
 
 <script>
+window.onerror=function(m,u,l){var d=document.createElement("div");d.style.cssText="background:#9e3b22;color:#fff;padding:10px;margin:10px;border-radius:10px;font:14px sans-serif";d.textContent="Petit souci technique (ligne "+l+") : "+m+". Fais une capture d'écran pour ton accompagnante.";document.body.insertBefore(d,document.body.firstChild)};
 {
 const CLE="mon-suivi-v1";
 const ECH={"Ample":4,"Normal":3,"Un peu court":2,"Court":1};
