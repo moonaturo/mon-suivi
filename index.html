@@ -353,7 +353,7 @@ pre#bilan{white-space:pre-wrap;font:14px/1.5 Nunito,system-ui,sans-serif;backgro
 
 <script>
 window.onerror=function(m,u,l){var d=document.createElement("div");d.style.cssText="background:#9e3b22;color:#fff;padding:10px;margin:10px;border-radius:10px;font:14px sans-serif";d.textContent="Petit souci technique (ligne "+l+") : "+m+". Fais une capture d'écran pour ton accompagnante.";document.body.insertBefore(d,document.body.firstChild)};
-{
+(function(){"use strict";
 const CLE="mon-suivi-v1";
 const ECH={"Ample":4,"Normal":3,"Un peu court":2,"Court":1};
 const RL={"Haut (épaules)":1,"Poitrine":2,"Ventre":3};
@@ -699,7 +699,7 @@ addEventListener("hashchange",()=>{const m=location.hash.match(/^#suivi=(.+)$/);
 if("serviceWorker" in navigator&&location.protocol==="https:"){
  navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update()})}).catch(()=>{});
  let recharge=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(recharge)return;recharge=true;location.reload()})}
-}
+})();
 </script>
 </body>
 </html>
