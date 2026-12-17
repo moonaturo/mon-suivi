@@ -99,10 +99,9 @@ nav button.on{color:var(--mer);box-shadow:inset 0 3px 0 var(--mer)}
 </div>
 <!-- ============ MA JOURNÉE ============ -->
 <section id="v-jour" class="on">
-  <div class="g2" style="align-items:end;margin-bottom:6px">
-    <div><label class="aide" for="f-date">Jour</label><input type="date" id="f-date"></div>
-    <div class="etat" id="etat" style="margin:0 0 10px">Tout s'enregistre tout seul</div>
-  </div>
+  <label class="aide" for="f-date">Jour</label>
+  <input type="date" id="f-date" style="display:block;width:100%;-webkit-appearance:none;appearance:none">
+  <div class="etat" id="etat" style="margin:6px 0 10px;text-align:left">Tout s'enregistre tout seul</div>
   <details class="guide"><summary>Comment savoir si mon souffle est ample ou court ?</summary>
     <p><b>Pendant un effort</b> (marche, vélo, piscine), essaie de parler :</p>
     <ul>
@@ -317,6 +316,11 @@ svg{display:block;width:100%;height:auto;margin-top:6px}
     <button class="btn sec" id="b-copier">Copier le bilan</button>
     <p class="aide">Ton bilan contient un lien qui permet à ton accompagnante de voir tes courbes. Tes données ne passent par aucun serveur.</p>
     <p class="aide" id="copieInfo" style="text-align:center"></p>
+  </div>
+  <div class="carte">
+    <h2>Mon prénom</h2>
+    <p class="aide">Il apparaît en haut de ton bilan.</p>
+    <input type="text" id="f-prenom2" autocomplete="given-name">
   </div>
   <div class="carte">
     <h2>Sauvegarder mon suivi</h2>
@@ -683,7 +687,9 @@ peindre();majOnglet();
 if(!D.bienvenue){$("bienvenue").hidden=false;
  const ios=/iPhone|iPad/.test(navigator.userAgent),std=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
  $("conseilIcone").textContent=std?"":(ios?"Astuce : ajoute ce suivi à ton écran d'accueil (bouton Partager ⬆️ puis « Sur l'écran d'accueil »), puis ouvre-le toujours par son icône.":"Astuce : ajoute ce suivi à ton écran d'accueil (menu ⋮ puis « Ajouter à l'écran d'accueil »), puis ouvre-le toujours par son icône.")}
-$("b-bienvenue").onclick=()=>{D.prenom=$("f-prenom").value.trim();D.bienvenue=1;sauver();$("bienvenue").hidden=true;toast("Bienvenue "+(D.prenom||"")+" 🌿")};
+$("f-prenom2").value=D.prenom||"";
+$("f-prenom2").addEventListener("input",function(){if(VUE)return;D.prenom=this.value.trim();sauver();rBilan()});
+$("b-bienvenue").onclick=()=>{D.prenom=$("f-prenom").value.trim();D.bienvenue=1;sauver();$("f-prenom2").value=D.prenom;$("bienvenue").hidden=true;toast("Bienvenue "+(D.prenom||"")+" 🌿")};
 const h=location.hash.match(/^#suivi=(.+)$/);if(h)importer(h[1]);
 addEventListener("hashchange",()=>{const m=location.hash.match(/^#suivi=(.+)$/);if(m)importer(m[1])});
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
